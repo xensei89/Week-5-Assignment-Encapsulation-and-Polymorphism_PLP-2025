@@ -1,0 +1,98 @@
+class Smartphone:
+    """A class representing a generic smartphone."""
+
+    def __init__(self, brand, model, os, storage_gb):
+        """Initializes a Smartphone object with unique attributes."""
+        self.brand = brand
+        self.model = model
+        self.__os = os  # Encapsulation: private attribute
+        self.storage_gb = storage_gb
+
+    def display_info(self):
+        """Displays the smartphone's public information."""
+        print(f"Brand: {self.brand}")
+        print(f"Model: {self.model}")
+        print(f"Storage: {self.storage_gb} GB")
+
+    def get_os(self):
+        """A method to access the encapsulated private attribute."""
+        return self.__os
+
+    def install_app(self, app_name):
+        """Simulates installing an application."""
+        print(f"Installing {app_name} on the {self.brand} {self.model}...")
+        print("Installation complete! ✅")
+
+class GamingSmartphone(Smartphone):
+    """A subclass representing a smartphone optimized for gaming."""
+
+    def __init__(self, brand, model, os, storage_gb, ram_gb):
+        """Initializes a GamingSmartphone object."""
+        super().__init__(brand, model, os, storage_gb)
+        self.ram_gb = ram_gb
+
+    def install_app(self, app_name):
+        """
+        Polymorphism: Overrides the base class method.
+        Simulates the enhanced installation process for gaming apps.
+        """
+        print(f"Optimizing installation for {app_name} on the {self.brand} {self.model} with {self.ram_gb} GB of RAM...")
+        print("Game installation complete! Get ready to play! 🎮")
+        
+# Create objects
+standard_phone = Smartphone("Samsung", "Galaxy S21", "Android", 128)
+gaming_phone = GamingSmartphone("ASUS", "ROG Phone 5", "Android", 256, 16)
+
+# Demonstrate polymorphism
+print("--- Standard Smartphone Action ---")
+standard_phone.install_app("Facebook")
+
+print("\n--- Gaming Smartphone Action (Polymorphism) ---")
+gaming_phone.install_app("Genshin Impact")
+
+# Demonstrate encapsulation
+print("\n--- Encapsulation ---")
+print(f"The OS of the {standard_phone.brand} is {standard_phone.get_os()}.")
+
+---
+
+## The `move()` Method
+
+This program demonstrates polymorphism with different classes that share the same **`move()`** method, but with unique behaviors, using different vehicles.
+
+```python
+class Car:
+    """Represents a car."""
+    def move(self):
+        """Defines how a car moves."""
+        print("Driving down the road.")
+
+class Plane:
+    """Represents a plane."""
+    def move(self):
+        """Defines how a plane moves."""
+        print("Flying high in the sky.")
+
+class Boat:
+    """Represents a boat."""
+    def move(self):
+        """Defines how a boat moves."""
+        print("Sailing on the open water. ⛵")
+
+def perform_movement(vehicle):
+    """
+    A function that takes any object with a 'move' method
+    and calls it, showcasing polymorphism.
+    """
+    vehicle.move()
+
+# Create objects
+my_car = Car()
+my_plane = Plane()
+my_boat = Boat()
+
+# Call the function for each object
+print("--- Polymorphism in Action ---")
+perform_movement(my_car)
+perform_movement(my_plane)
+perform_movement(my_boat)
